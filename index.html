@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Guidance</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    color: white;
+
+    background: url('https://images.unsplash.com/photo-1501706362039-c6e08c3c7c0b') no-repeat center center/cover;
+}
+
+/* Glass effect */
+.page {
+    display: none;
+    padding: 20px;
+    min-height: 100vh;
+    backdrop-filter: blur(8px);
+    background: rgba(0,0,0,0.5);
+}
+
+.active { display: block; }
+
+h1, h2 {
+    text-shadow: 2px 2px 5px black;
+}
+
+/* Stylish Name */
+.brand {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: linear-gradient(45deg, #00ffd5, #00c6ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Button */
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg,#00ffd5,#00c6ff);
+    color: black;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Input */
+input {
+    padding: 10px;
+    width: 80%;
+    max-width: 300px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.9);
+    color: black;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px black;
+}
+
+/* Footer */
+footer {
+    padding: 10px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <h1>WELCOME</h1>
+    <h2>Open The Web</h2>
+    <button onclick="nextPage(2)">ENTER</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <h2>Select Your Stream</h2>
+
+    <input type="text" id="search" placeholder="Type stream name...">
+
+    <div>
+        <button onclick="selectStream('math')">Math</button>
+        <button onclick="selectStream('biology')">Biology</button>
+        <button onclick="selectStream('commerce')">Commerce</button>
+        <button onclick="selectStream('arts')">Arts</button>
+        <button onclick="selectStream('agriculture')">Agriculture</button>
+    </div>
+
+    <button onclick="searchStream()">Search</button>
+    <br>
+    <button onclick="nextPage(1)">⬅ Back</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <h2 id="title"></h2>
+
+    <div class="card">
+        <h3>Benefits</h3>
+        <p id="benefits"></p>
+    </div>
+
+    <div class="card">
+        <h3>Subjects Required</h3>
+        <p id="subjects"></p>
+    </div>
+
+    <div class="card">
+        <h3>Best For You If</h3>
+        <p id="skills"></p>
+    </div>
+
+    <div class="card">
+        <h3>Careers & Salary</h3>
+        <div id="careers"></div>
+    </div>
+
+    <button onclick="nextPage(2)">⬅ Back</button>
+</div>
+
+<footer>
+    Created by <span class="brand">PRIYANSHU KAITHORIYA</span>
+</footer>
+
+<script>
+function nextPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + page).classList.add('active');
+}
+
+function searchStream() {
+    let val = document.getElementById("search").value.toLowerCase();
+    selectStream(val);
+}
+
+function selectStream(stream) {
+
+let data = {
+
+math:{title:"Math Stream",benefits:"Mathematics stream provides strong analytical and problem-solving skills. It opens doors to engineering, technology, data science, and research fields. Students develop logical thinking and decision-making abilities. It is highly beneficial for competitive exams like JEE and government jobs. This stream offers high salary potential and global career opportunities. It is perfect for students who enjoy numbers, calculations, and solving complex problems. It also builds a strong foundation for future technical education.",subjects:"Physics, Chemistry, Mathematics",skills:"Problem solving, logical thinking, interest in numbers",careers:["Engineer (₹5–20 LPA)","Data Scientist (₹6–25 LPA)","Architect (₹4–15 LPA)","Software Developer (₹5–20 LPA)","Statistician (₹4–12 LPA)","Actuary (₹8–30 LPA)","Scientist (₹6–20 LPA)","Pilot (₹10–50 LPA)","Defence Officer (₹6–12 LPA)","Bank Officer (₹5–10 LPA)","Professor (₹4–12 LPA)","Game Developer (₹5–15 LPA)","AI Engineer (₹10–40 LPA)","Cyber Expert (₹6–20 LPA)","Analyst (₹5–15 LPA)"]},
+
+biology:{title:"Biology Stream",benefits:"Biology stream is ideal for students interested in medical and life sciences. It offers careers in healthcare, research, and environment. Students learn about human body, plants, and living organisms. It is best for NEET and medical fields. This stream provides stable and respected careers with good salaries. It helps in developing observation and practical skills. Students can become doctors, nurses, or scientists and serve society. It is perfect for those who love nature and science.",subjects:"Physics, Chemistry, Biology",skills:"Interest in science, caring nature, observation skills",careers:["Doctor (₹8–50 LPA)","Nurse (₹3–8 LPA)","Pharmacist (₹3–10 LPA)","Biotechnologist (₹4–15 LPA)","Dentist (₹6–20 LPA)","Veterinary Doctor (₹5–12 LPA)","Scientist (₹6–20 LPA)","Lab Technician (₹2–6 LPA)","Nutritionist (₹3–10 LPA)","Physiotherapist (₹4–12 LPA)","Microbiologist (₹4–10 LPA)","Genetic Engineer (₹8–25 LPA)","Researcher (₹5–20 LPA)","Teacher (₹3–8 LPA)","Health Inspector (₹4–10 LPA)"]},
+
+commerce:{title:"Commerce Stream",benefits:"Commerce stream focuses on business, finance, and economics. It is best for students interested in banking, accounting, and business. It offers career options like CA, MBA, and finance expert. Students learn money management and business strategies. It has high demand in corporate sectors. It helps build leadership and decision-making skills. Commerce students can start their own business and earn well. It is perfect for those who like business and financial planning.",subjects:"Accountancy, Business Studies, Economics",skills:"Business mind, communication, management skills",careers:["CA (₹8–25 LPA)","Bank Manager (₹6–15 LPA)","Accountant (₹3–10 LPA)","Businessman (Unlimited)","Financial Analyst (₹5–20 LPA)","Stock Broker (₹5–30 LPA)","Economist (₹6–20 LPA)","Company Secretary (₹6–15 LPA)","Marketing Manager (₹5–18 LPA)","HR Manager (₹5–15 LPA)","Tax Consultant (₹4–12 LPA)","Auditor (₹4–12 LPA)","Insurance Advisor (₹3–10 LPA)","Entrepreneur (Unlimited)","Retail Manager (₹4–10 LPA)"]},
+
+arts:{title:"Arts Stream",benefits:"Arts stream provides creative and social knowledge. It includes subjects like history, political science, and geography. It is best for civil services and creative careers. Students develop communication and critical thinking skills. It offers careers in journalism, teaching, law, and design. It is flexible and allows many career options. Arts helps understand society and culture deeply. It is perfect for students who are creative and interested in social studies.",subjects:"History, Geography, Political Science",skills:"Creativity, communication, social understanding",careers:["IAS Officer (₹8–20 LPA)","Teacher (₹3–10 LPA)","Journalist (₹3–12 LPA)","Lawyer (₹5–20 LPA)","Designer (₹4–15 LPA)","Writer (₹3–10 LPA)","Psychologist (₹4–12 LPA)","Social Worker (₹3–8 LPA)","Politician (Variable)","Historian (₹4–10 LPA)","Editor (₹3–8 LPA)","Anchor (₹4–15 LPA)","Content Creator (Variable)","Tour Guide (₹3–8 LPA)","Public Relations Officer (₹5–15 LPA)"]},
+
+agriculture:{title:"Agriculture Stream",benefits:"Agriculture stream is best for students interested in farming and environment. It provides knowledge about crops, soil, and modern farming techniques. It has great scope in government jobs and private sector. Students can become agriculture officers or scientists. It supports self-employment and business opportunities. With growing demand for food, this field is very important. It is perfect for those who want to work with nature and contribute to society.",subjects:"Agriculture Science, Biology, Chemistry",skills:"Interest in farming, practical skills, nature lover",careers:["Agriculture Officer (₹5–12 LPA)","Farmer (Variable)","Scientist (₹6–20 LPA)","Horticulturist (₹4–10 LPA)","Soil Scientist (₹5–15 LPA)","Researcher (₹5–15 LPA)","Food Inspector (₹4–10 LPA)","Dairy Manager (₹4–12 LPA)","Agribusiness Owner (Variable)","Forestry Officer (₹5–12 LPA)","Plant Breeder (₹6–15 LPA)","Irrigation Engineer (₹5–15 LPA)","Supply Chain Manager (₹5–18 LPA)","Seed Technologist (₹4–10 LPA)","NGO Worker (₹3–8 LPA)"]}
+
+};
+
+if(!data[stream]) {
+alert("Enter valid stream");
+return;
+}
+
+document.getElementById("title").innerText = data[stream].title;
+document.getElementById("benefits").innerText = data[stream].benefits;
+document.getElementById("subjects").innerText = data[stream].subjects;
+document.getElementById("skills").innerText = data[stream].skills;
+
+let html="";
+data[stream].careers.forEach(c=>{
+html+=`<div class="card">${c}</div>`;
+});
+
+document.getElementById("careers").innerHTML = html;
+
+nextPage(3);
+}
+</script>
+
+</body>
+</html>
